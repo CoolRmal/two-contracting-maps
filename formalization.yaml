@@ -1,0 +1,78 @@
+version: "v0.4"
+
+project:
+  name: "A contracting family of two Borel injections"
+  description: >-
+    Every nonempty compact metric space without isolated points admits two Borel
+    injections into itself whose images partition the space. The diameters of the
+    images of the whole space under compositions tend to zero uniformly over all
+    words as the word length increases. This answers Benjamin Vejnar's MathOverflow
+    question 489833, which allows discontinuous maps.
+  authors: ["Yongxi Lin"]
+  responsible_maintainers: ["Yongxi Lin"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "A contracting family of two Borel injections"
+    type: "original-proof"
+    location: "paper/two-contracting-maps.tex, Theorem on page 1 of the accompanying PDF"
+    relationship: "other"
+    note: >-
+      The two-page argument was developed with ChatGPT at the maintainer's
+      direction. The Lean proof follows the same selection argument with
+      different auxiliary constructions. No priority claim is made.
+    author_endorsement: "n/a"
+  - title: "Does every compact metric space admit a finite contracting family of maps?"
+    authors: ["Benjamin Vejnar"]
+    id: "https://mathoverflow.net/questions/489833"
+    type: "web post"
+    location: "MathOverflow question 489833, 21 March 2025"
+    relationship: "background"
+    note: >-
+      Vejnar posed the problem for a finite family of arbitrary self-maps.
+      The two injective Borel maps and disjointness are additional conclusions.
+    author_endorsement: "n/a"
+
+classification:
+  arxiv: ["math.GN", "math.DS"]
+  msc2020: ["54E45", "54H05", "37B10"]
+
+status:
+  scope: >-
+    The target is the entire theorem in the note. Perfect univ expresses
+    absence of isolated points. The measurable structure is the Borel one.
+    A list of Booleans indexes a composition, evaluated by a right fold.
+    The bound applies to every list of length at least N. Neither individual
+    Lipschitz contraction nor continuity is asserted. Minimality of two for
+    nonempty perfect spaces is an informal observation outside the target.
+  main_results:
+    - declaration: "TwoContractingMaps.two_contracting_maps"
+      file: "TwoContractingMaps/Main.lean"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "other"
+      models: ["ChatGPT (OpenAI)"]
+      tool_setup: "Developed and revised the informal argument at the maintainer's direction."
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "Codex"
+      tool_setup: "Wrote the Lean 4 development using Mathlib and ran local build and Comparator checks."
+  notes: "The informal proof and formalization are primarily AI-generated."
+
+fidelity:
+  divergences: >-
+    Lean repeats each bit on arbitrarily long blocks between consecutive squares
+    instead of encoding finite prefixes by zero-run lengths. It selects a
+    minimum in a real embedding of Cantor space, uses diagonal avoidance of a
+    dense sequence to keep Cantor copies nowhere dense, and uses Lusin-Souslin
+    for measurability of injective images. These changes preserve the statement.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: >-
+    No human review is claimed. The local preliminary Comparator run accepted
+    the solution with Lean, con-ron and NanoDa. The theorem depends only on
+    propext, Classical.choice and Quot.sound.
