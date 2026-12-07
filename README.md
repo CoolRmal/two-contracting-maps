@@ -4,4 +4,4 @@ A Lean 4 formalization of an affirmative answer to [Benjamin Vejnar’s question
 
 [Two-page proof](paper/two-contracting-maps.pdf) · [Independent statement](Challenge.lean)
 
-The formalization is in progress. The proof and Lean development are AI-assisted.
+The complete [solution](TwoContractingMaps/Main.lean) builds with Lean 4 and Mathlib. The informal proof and Lean development were primarily AI-generated.
