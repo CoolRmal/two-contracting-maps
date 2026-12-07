@@ -2,7 +2,7 @@ module
 
 public import TwoContractingMaps.Basic
 
-public section
+@[expose] public section
 
 open Set Function Filter Topology
 
