@@ -3,11 +3,12 @@ version: "v0.4"
 project:
   name: "A contracting family of two Borel injections"
   description: >-
-    Every nonempty compact metric space without isolated points admits two Borel
-    injections into itself whose images partition the space. The diameters of the
-    images of the whole space under compositions tend to zero uniformly over all
-    words as the word length increases. This answers Benjamin Vejnar's MathOverflow
-    question 489833, which allows discontinuous maps.
+    We answer Benjamin Vejnar's MathOverflow question 489833 for nonempty
+    perfect compact metric spaces, that is, nonempty compact metric spaces
+    without isolated points. On this class two Borel injections suffice,
+    with disjoint images covering the space. The diameters of the images
+    under compositions tend to zero uniformly over all words as their
+    length increases.
   authors: ["Yongxi Lin"]
   responsible_maintainers: ["Yongxi Lin"]
   license: "Apache-2.0"
@@ -29,7 +30,9 @@ sources:
     location: "MathOverflow question 489833, 21 March 2025"
     relationship: "background"
     note: >-
-      Vejnar posed the problem for a finite family of arbitrary self-maps.
+      The title is quoted verbatim. The question in the body explicitly requires
+      a compact metric space without isolated points and allows discontinuous
+      self-maps. Our result is restricted to the nonempty case.
       The two injective Borel maps and disjointness are additional conclusions.
     author_endorsement: "n/a"
 
