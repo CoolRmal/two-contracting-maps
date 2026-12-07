@@ -1,0 +1,83 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,top=0.91in,bottom=0.96in,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink]{hyperref}
+\definecolor{ink}{RGB}{22,78,97}
+\hypersetup{pdftitle={A contracting family of two Borel injections},pdfauthor={}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\sat}{\operatorname{Sat}}
+\newcommand{\step}[1]{\par\addvspace{9pt}\noindent{\large\bfseries\color{ink}#1}\par\nobreak\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{#1}\enspace}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\linespread{1.04}
+\raggedbottom
+\begin{document}
+{\centering\LARGE\bfseries A contracting family of two Borel injections\par}
+\vspace{4pt}
+Two maps suffice in \href{https://mathoverflow.net/questions/489833}{Benjamin Vejnar's MathOverflow question}. This is optimal, since every iterate of a surjection is surjective.
+
+\lead{Theorem.}Let $X$ be a nonempty compact metric space without isolated points. There are Borel injections $f_0,f_1\colon X\to X$ such that
+\[
+ X=f_0(X)\mathbin{\dot\cup}f_1(X)
+ \qquad\text{and}\qquad
+ \lim_{n\to\infty}\max_{w\in\{0,1\}^n}
+ \diam\bigl((f_{w_1}\circ\cdots\circ f_{w_n})(X)\bigr)=0.
+\]
+
+\step{Binary addresses}
+On Cantor space $C=\{0,1\}^{\N}$, the maps $a\mapsto 0a$ and $a\mapsto 1a$ do exactly what we want.
+They also work on any nonempty $D\subset C$ closed under adding and deleting initial digits. In other words, $D$ is a union of classes for the relation $a\sim b$ meaning that $a$ and $b$ have a common tail, possibly starting at different positions.
+
+Suppose we have a continuous $\pi\colon C\to X$ and a Borel union $D$ of classes such that $\pi|_D$ is a bijection onto $X$ with Borel inverse $s$. Set $f_i(x)=\pi(i\,s(x))$.
+Since $D=0D\mathbin{\dot\cup}1D$, these are Borel injections whose images partition $X$. Moreover, $s(f_i(x))=i\,s(x)$, so for any word $w$,
+\[
+ (f_{w_1}\circ\cdots\circ f_{w_n})(X)=\pi(wD)\subseteq\pi([w]),
+\]
+where $[w]$ denotes the cylinder of sequences beginning with $w$. Uniform continuity of $\pi$ gives the desired diameter bound. The difficulty is that choosing a single address for $x$ forces us to accept its entire class.
+
+\step{How to choose whole classes}
+We will construct a closed set $T\subset C$ and a continuous $\pi\colon C\to X$ with three properties.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item Each equivalence class meets $T$ in at most one point.
+\item $\pi$ is injective on $C\setminus T$.
+\item There are pairwise disjoint compact sets $T_0,T_1,\ldots\subset T$ with $\pi(T_n)=X$ for every $n$.
+\end{enumerate}
+Write $\sat(A)$ for the union of the classes meeting $A$. Partition $X$ into levels by setting
+\[
+ R_{n+1}=\pi\bigl(\sat(T_n)\setminus T\bigr)\quad(n\ge 0),
+ \qquad R_0=X\setminus\bigcup_{n\ge0}R_{n+1}.
+\]
+Properties 1 and 2 make the positive levels disjoint. The key observation is that \emph{choosing an address in $T_n$ for $x\in R_n$ sends the rest of its class to the next level $R_{n+1}$.}
+
+\lead{Selection rule.}Start with $D=\varnothing$. At stage $n=0,1,\ldots$, for each $x\in R_n\setminus\pi(D)$ take the lexicographically first address in $T_n$ mapping to $x$. Add the whole class of each such address to $D$.
+
+The chosen addresses fill the gaps in $R_n$ exactly once. All other new addresses lie outside $T$ by property 1, so their images are distinct by property 2. They land in $R_{n+1}$, still untouched since each earlier stage $k$ used only $R_k$ and $R_{k+1}$. Thus no point is covered twice, and every level is eventually covered. The final $\pi|_D$ is therefore bijective onto $X$.
+\newpage
+
+\step{Construction of the coding map}
+\lead{A closed set of inequivalent addresses.}For $a\in C$, let $m_n(a)$ be the integer with binary expansion $1a_1\cdots a_n$. Encode $a$ by
+\[
+ 1\,0^{m_1(a)}\,1\,0^{m_2(a)}\,1\,0^{m_3(a)}\,1\cdots .
+\]
+This continuous injection has compact image $T$. Each complete gap between consecutive ones records both $n$ and the first $n$ digits of $a$. A common tail therefore determines arbitrarily long identical prefixes of the two inputs, proving property 1.
+
+Identify $T$ with $C\times C$ by interleaving the two input sequences. Given a continuous surjection $q\colon C\to X$, put $\pi(u,v)=q(u)$ on $T$. The first coordinate specifies the point of $X$, leaving the second free to specify the stage. Thus $T_n=C\times\{0^n1 0^\infty\}$ gives property 3.
+
+To obtain $q$, start with $X$ and cover each compact piece at step $j$ by finitely many nonempty compact subsets of diameter at most $2^{-j}$. Use a block of binary digits to choose a child, with the same block length across each level and repetitions as needed. The unique point in the nested intersection depends continuously on the sequence, and every point is reached.
+
+\lead{Extension off $T$.}Partition $C\setminus T$ into cylinders $[w]$ whose parent meets $T$ but which themselves miss $T$. Choose $t_w\in T$ in that parent. Enumerate these cylinders and map each $[w]$ in turn homeomorphically onto a nowhere dense Cantor set in $B(\pi(t_w),2^{-|w|})$ disjoint from all earlier ones. This gives property 2. Such a choice is always possible. The finitely many earlier sets leave a nonempty open set. Since $X$ has no isolated points, we can choose three nonempty open balls whose closures are pairwise disjoint and contained in this set. Keep two and repeat inside each, with diameters tending to zero. The nested closures give a Cantor set, and the discarded balls ensure empty interior.
+
+If $z_j\in[w_j]\subset C\setminus T$ tends to $t\in T$, then $|w_j|\to\infty$. Indeed, $z_j$ eventually avoids any finite collection of these closed cylinders. The first $|w_j|-1$ digits of $t_{w_j}$ agree with those of $z_j$, so $t_{w_j}\to t$. Thus $d(\pi(z_j),\pi(t_{w_j}))<2^{-|w_j|}$ gives continuity at $t$.
+
+\step{Borel measurability}
+For each $x$, the fiber $T_n\cap\pi^{-1}(x)$ is nonempty and compact. Taking its lexicographically first element defines a Borel map $s_n\colon X\to T_n$. Indeed, a prefix $w$ is available precisely on the compact set $\pi(T_n\cap[w])$, so one can choose the digits successively by Borel tests. For Borel $Y\subset X$, the set of chosen addresses is Borel as well, since
+\[
+ s_n(Y)=\{t\in T_n:\pi(t)\in Y,\ s_n(\pi(t))=t\}.
+\]
+For any Borel $A\subset C$, the set $\sat(A)$ is Borel. Indeed, it is the union over finite words $u,v$ (including the empty word) of the images of $A\cap[u]$ under the homeomorphisms $ua\mapsto va$ from $[u]$ to $[v]$. Also, $\pi$ is a homeomorphism on each of countably many cylinders partitioning $C\setminus T$, so it takes Borel subsets there to Borel sets. Hence the levels are Borel and, inductively, so are the sets of points covered and addresses added at each stage. The inverse on each newly covered piece is either $s_n$ or one of the cylinder inverses. Thus both $D$ and the inverse of $\pi|_D$ are Borel.\hfill$\square$
+\end{document}
